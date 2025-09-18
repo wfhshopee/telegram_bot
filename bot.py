@@ -10,7 +10,7 @@ if not TOKEN or not RAILWAY_URL:
 
 bot = telebot.TeleBot(TOKEN)
 
-# Contoh perintah bot
+# ===== Contoh Perintah =====
 @bot.message_handler(commands=['start'])
 def start(message):
     bot.reply_to(message, "Halo! Bot berhasil dijalankan di Railway 🚀")
@@ -19,7 +19,7 @@ def start(message):
 def help_command(message):
     bot.reply_to(message, "Ketik /start untuk memulai bot ini.")
 
-# Setup Flask webhook
+# ===== Setup Flask webhook =====
 app = Flask(__name__)
 
 @app.route(f"/{TOKEN}", methods=["POST"])
@@ -33,6 +33,7 @@ def webhook():
 def index():
     return "Bot aktif di Railway ✅", 200
 
+# ===== Jalankan server dev jika dijalankan lokal =====
 if __name__ == "__main__":
     bot.remove_webhook()
     bot.set_webhook(url=f"{RAILWAY_URL}/{TOKEN}")
